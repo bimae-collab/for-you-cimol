@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu sinta 🤍</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+  color: white;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 20px;
+}
+
+img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+button {
+  margin: 15px;
+  padding: 10px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.yes {
+  background: white;
+  color: black;
+}
+
+.no {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Falling hearts */
+.heart {
+  position: absolute;
+  top: -10px;
+  color: #ff4d6d;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik (GANTI link mp3 kamu sendiri) -->
+<audio autoplay loop>
+  <source src="https://files.catbox.moe/4fxx3z.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Untuk Kamu yang Selalu Istimewa</h1>
+  
+  <!--  -->
+  <img src="https://via.placeholder.com/200" alt="Foto Kita">
+
+  <p>
+    Di antara semua yang datang dan pergi,<br>
+    kamu tetap jadi alasan aku ingin menetap.
+  </p>
+
+  <h3>Kamu sayang aku gak?</h3>
+
+  <button class="yes" onclick="jawabYes()">Sayang 🤍</button>
+  <button class="no" onclick="jawabNo()">Enggak</button>
+
+  <p id="jawaban" class="hidden"></p>
+</div>
+
+<script>
+function jawabYes() {
+  let text = document.getElementById("jawaban");
+  text.classList.remove("hidden");
+  text.innerHTML = "Aku juga sayang kamu. Selamanya. 🤍";
+}
+
+function jawabNo() {
+  alert("Yakin? Coba pikir lagi deh 😌");
+}
+
+/* Falling hearts generator */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
